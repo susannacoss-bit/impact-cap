@@ -1,0 +1,17 @@
+import { createClient } from '@supabase/supabase-js';
+import { requireEnv } from './env';
+
+export function getSupabaseBrowserClient() {
+  return createClient(
+    requireEnv('NEXT_PUBLIC_SUPABASE_URL'),
+    requireEnv('NEXT_PUBLIC_SUPABASE_ANON_KEY')
+  );
+}
+
+export function getSupabaseServerClient() {
+  return createClient(
+    requireEnv('NEXT_PUBLIC_SUPABASE_URL'),
+    requireEnv('SUPABASE_SERVICE_ROLE_KEY'),
+    { auth: { persistSession: false } }
+  );
+}
